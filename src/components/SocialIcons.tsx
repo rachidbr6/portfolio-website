@@ -1,6 +1,7 @@
 import {
   FaGithub,
   FaLinkedinIn,
+  FaXTwitter,
 } from "react-icons/fa6";
 import "./styles/SocialIcons.css";
 import { useEffect } from "react";
@@ -83,6 +84,16 @@ const SocialIcons = () => {
             aria-label="Rachid Bourjila on LinkedIn"
           >
             <FaLinkedinIn />
+          </a>
+        </span>
+        <span>
+          <a
+            href={config.contact.x}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Rachid Bourjila on X"
+          >
+            <FaXTwitter />
           </a>
         </span>
       </div>

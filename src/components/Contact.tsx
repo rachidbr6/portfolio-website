@@ -93,6 +93,15 @@ const Contact = () => {
             >
               Linkedin <MdArrowOutward />
             </a>
+            <a
+              href={config.contact.x}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="disable"
+              className="contact-social"
+            >
+              X <MdArrowOutward />
+            </a>
           </div>
           <div className="contact-box">
             <h2>

@@ -179,7 +179,8 @@ export const config = {
     contact: {
         email: "rachid.bourjila13@gmail.com",
         github: "https://github.com/rachidbr6",
-        linkedin: "https://www.linkedin.com/in/rachid-b-936085294/"
+        linkedin: "https://www.linkedin.com/in/rachid-b-936085294/",
+        x: "https://x.com/RachidRjh"
     },
     skills: [
         {
