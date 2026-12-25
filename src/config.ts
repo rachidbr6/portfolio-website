@@ -232,6 +232,7 @@ export const config = {
             gallery: shots("agronov", [
                 [1435, 807, "Power BI overview: farms, average age, AgTech market, AI gain per hectare and digital adoption by sector"],
                 [967, 792, "Portrait of French agriculture: income by sector and farms by region"],
+                [1426, 820, "AI and AgTech: investment by country, AI adoption by technology, gains per AI use case and a world map of 2023 AgTech investment"],
                 [967, 792, "Barriers to adoption: what holds farmers back, and the urban vs. rural connectivity gap"],
             ])
         }
