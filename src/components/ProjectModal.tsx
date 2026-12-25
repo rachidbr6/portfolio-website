@@ -32,6 +32,7 @@ const ProjectModal = ({ project, onClose }: Props) => {
     [project]
   );
   const count = shots.length;
+  const linkLabel = project.linkLabel ?? "View code on GitHub";
 
   const [index, setIndex] = useState(0);
   const [closing, setClosing] = useState(false);
@@ -287,8 +288,11 @@ const ProjectModal = ({ project, onClose }: Props) => {
               data-cursor="disable"
             >
               <FaGithub aria-hidden="true" />
-              <span>View code on GitHub</span>
-              <span className="pm-visually-hidden"> (opens in a new tab)</span>
+              <span>{linkLabel}</span>
+              {/* The icon is hidden from screen readers, so name GitHub here when the label doesn't. */}
+              <span className="pm-visually-hidden">
+                {/github/i.test(linkLabel) ? "" : " on GitHub"} (opens in a new tab)
+              </span>
             </a>
           </div>
         </div>

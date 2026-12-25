@@ -19,6 +19,8 @@ export interface Project {
     gallery?: ProjectShot[];
     /** Short disclaimer shown under the gallery (e.g. demo data). */
     galleryNote?: string;
+    /** Text of the pop-up's GitHub button, when "View code on GitHub" isn't accurate. "on GitHub" is added for screen readers if it isn't named. */
+    linkLabel?: string;
 }
 
 /** Builds a gallery from /public/images/projects/<slug>/NN.webp (+ thumbs/NN.webp). */
@@ -138,18 +140,23 @@ export const config = {
             id: 6,
             title: "Ultron — Personal AI Assistant",
             category: "AI / Voice Assistant",
-            technologies: "Python, Speech Recognition, Wake Word Detection, Email API",
+            technologies: "Python, CustomTkinter, Groq LLM, MediaPipe, OpenGL, Chronos-2",
             image: "/images/Ultron.jpg",
-            description: "A personal voice-activated assistant: wake-word activation, reads and triages emails, runs simple tasks, and controls the laptop hands-free.",
+            description: "A personal AI desktop assistant: voice commands with a wake word, a neon command center, webcam gesture control of a 3D news hologram, markets with AI price forecasts, plus money, training, weather and music pages.",
             link: "https://github.com/rachidbr6/Ultron-Smart-AI-assistant-",
+            linkLabel: "View the first prototype",
             gallery: shots("ultron", [
-                [1600, 1000, "Command center: plasma core, today's tasks, weather, quick actions and live system vitals (demo data)"],
-                [1600, 1000, "Integrations: Claude, Groq, Gemini, Spotify, Todoist and weather services at a glance"],
-                [1600, 1000, "System monitor: CPU, memory, disk, network, microphone and response latency"],
-                [1600, 1000, "Modules: app launcher, Spotify control, screenshots, clipboard reader, summarizer and guarded mouse/keyboard control"],
-                [1600, 1000, "Security: confirmation-required commands, dangerous-action blocking, masked secrets and an audit trail"],
+                [1600, 1000, "Command center: plasma core, today's tasks, weather, headlines, Spotify and live system vitals"],
+                [1600, 1000, "Gesture Lab: webcam hand tracking turns and zooms VISION, a 3D hologram of news topics, rendered on-device"],
+                [1600, 1000, "Markets: crypto, metals, stocks and AI companies with live prices, momentum scores, fear & greed and a portfolio"],
+                [1600, 1000, "AI forecast: Chronos-2 range and Kronos candle path for the next 24 candles, scored against a no-change baseline"],
+                [1600, 1000, "Money: salary, fixed expenses, savings and spending, plus a wishlist that says when each item is affordable"],
+                [1600, 1000, "Training: the weekly programme, logged sets with progression hints, body check-ins and a live muscle map"],
+                [1600, 1000, "Weather: live conditions, the next 24 hours, a 7-day forecast, sun and moon, and air quality"],
+                [1600, 1000, "Music: a Spotify hub with now playing, the queue, devices and playlists"],
+                [1600, 1000, "News briefing: French and AI headlines straight from the newsrooms' RSS feeds"],
             ]),
-            galleryNote: "Captured from the real app running on demo data: personal tasks, accounts and keys are hidden."
+            galleryNote: "The latest version, not public yet, running on example data: tasks, money, portfolio, training, music and location are made up. The GitHub link opens the first prototype."
         },
         {
             id: 7,
