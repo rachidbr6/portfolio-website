@@ -1,9 +1,14 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { MdOutlineSlideshow } from "react-icons/md";
 import { config } from "../config";
+import ProjectModal from "../components/ProjectModal";
 import { usePageMeta } from "../utils/usePageMeta";
 import "./MyWorks.css";
 
 const MyWorks = () => {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
   usePageMeta({
     title: "All Works — Rachid Bourjila",
     path: "/myworks",
@@ -22,50 +27,36 @@ const MyWorks = () => {
       </div>
 
       <div className="myworks-grid">
-        {config.projects.map((project, index) => {
-          const isInternalLink = Boolean(project.link?.startsWith("/"));
-          const cardContent = (
-            <>
-              <div className="myworks-card-number">0{index + 1}</div>
-              <div className="myworks-card-image">
-                <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
-              </div>
-              <div className="myworks-card-info">
-                <h3>{project.title}</h3>
-                <p className="myworks-card-category">{project.category}</p>
-                <p className="myworks-card-description">{project.description}</p>
-                <p className="myworks-card-tech">{project.technologies}</p>
-              </div>
-            </>
-          );
-
-          if (isInternalLink) {
-            return (
-              <Link
-                className="myworks-card"
-                key={project.id}
-                data-cursor="disable"
-                to={project.link}
-              >
-                {cardContent}
-              </Link>
-            );
-          }
-
-          return (
-            <a
-              className="myworks-card"
-              key={project.id}
-              data-cursor="disable"
-              href={project.link || undefined}
-              target={project.link ? "_blank" : undefined}
-              rel={project.link ? "noopener noreferrer" : undefined}
-            >
-              {cardContent}
-            </a>
-          );
-        })}
+        {config.projects.map((project, index) => (
+          <button
+            type="button"
+            className="myworks-card"
+            key={project.id}
+            onClick={() => setOpenIndex(index)}
+            aria-haspopup="dialog"
+            data-cursor="disable"
+          >
+            <div className="myworks-card-number">0{index + 1}</div>
+            <div className="myworks-card-image">
+              <img src={project.image} alt={project.title} loading="lazy" decoding="async" />
+            </div>
+            <div className="myworks-card-info">
+              <h3>{project.title}</h3>
+              <p className="myworks-card-category">{project.category}</p>
+              <p className="myworks-card-description">{project.description}</p>
+              <p className="myworks-card-tech">{project.technologies}</p>
+              <span className="myworks-card-cta">
+                <MdOutlineSlideshow aria-hidden="true" />
+                View project
+              </span>
+            </div>
+          </button>
+        ))}
       </div>
+
+      {openIndex !== null && (
+        <ProjectModal project={config.projects[openIndex]} onClose={() => setOpenIndex(null)} />
+      )}
     </div>
   );
 };

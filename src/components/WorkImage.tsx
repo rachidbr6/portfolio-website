@@ -1,18 +1,17 @@
 import { useState } from "react";
-import { MdArrowOutward } from "react-icons/md";
-import { Link } from "react-router-dom";
+import { MdOutlineSlideshow } from "react-icons/md";
 
 interface Props {
   image: string;
   alt?: string;
   video?: string;
-  link?: string;
+  /** Opens the project pop-up. */
+  onOpen: () => void;
 }
 
 const WorkImage = (props: Props) => {
   const [isVideo, setIsVideo] = useState(false);
   const [video, setVideo] = useState("");
-  const isExternalLink = Boolean(props.link && !props.link.startsWith("/"));
 
   const handleMouseEnter = async () => {
     if (props.video) {
@@ -37,49 +36,23 @@ const WorkImage = (props: Props) => {
 
   return (
     <div className="work-image">
-      {props.link ? (
-        isExternalLink ? (
-          <a
-            className="work-image-in"
-            href={props.link}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor={"disable"}
-          >
-            <div className="work-link">
-              <MdArrowOutward />
-            </div>
-            <img src={props.image} alt={props.alt} loading="lazy" decoding="async" />
-            {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
-          </a>
-        ) : (
-          <Link
-            className="work-image-in"
-            to={props.link}
-            onMouseEnter={handleMouseEnter}
-            onMouseLeave={handleMouseLeave}
-            data-cursor={"disable"}
-          >
-            <div className="work-link">
-              <MdArrowOutward />
-            </div>
-            <img src={props.image} alt={props.alt} loading="lazy" decoding="async" />
-            {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
-          </Link>
-        )
-      ) : (
-        <div
-          className="work-image-in"
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-          data-cursor={"disable"}
-        >
-          <img src={props.image} alt={props.alt} loading="lazy" decoding="async" />
-          {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
-        </div>
-      )}
+      <button
+        type="button"
+        className="work-image-in"
+        onClick={props.onOpen}
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        aria-label={props.alt ? `View project: ${props.alt}` : "View project"}
+        aria-haspopup="dialog"
+        data-cursor="disable"
+      >
+        <span className="work-link" aria-hidden="true">
+          <MdOutlineSlideshow />
+          View project
+        </span>
+        <img src={props.image} alt={props.alt} loading="lazy" decoding="async" />
+        {isVideo && <video src={video} autoPlay muted playsInline loop></video>}
+      </button>
     </div>
   );
 };

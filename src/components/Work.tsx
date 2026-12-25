@@ -1,14 +1,17 @@
 import "./styles/Work.css";
 import WorkImage from "./WorkImage";
+import ProjectModal from "./ProjectModal";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { config } from "../config";
 import { Link } from "react-router-dom";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const Work = () => {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
   useEffect(() => {
     // Disable pinning on mobile to allow scrolling
     if (window.innerWidth <= 768) return;
@@ -79,7 +82,12 @@ const Work = () => {
                 <h4>Tools and features</h4>
                 <p>{project.technologies}</p>
               </div>
-              <WorkImage image={project.image} alt={project.title} link={project.link} video={project.video} />
+              <WorkImage
+                image={project.image}
+                alt={project.title}
+                video={project.video}
+                onOpen={() => setOpenIndex(index)}
+              />
             </div>
           ))}
           {/* See All Works Button */}
@@ -94,6 +102,12 @@ const Work = () => {
           </div>
         </div>
       </div>
+      {openIndex !== null && (
+        <ProjectModal
+          project={config.projects[openIndex]}
+          onClose={() => setOpenIndex(null)}
+        />
+      )}
     </div>
   );
 };

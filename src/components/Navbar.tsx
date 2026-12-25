@@ -58,9 +58,26 @@ const Navbar = () => {
     };
     window.addEventListener("resize", onResize);
 
+    // Freeze smooth scrolling while a project pop-up is open, and only resume
+    // it afterwards if it was running before (e.g. not during the intro).
+    let resumeAfterModal = false;
+    const onProjectModal = (e: Event) => {
+      if (!lenis) return;
+      const open = (e as CustomEvent<{ open: boolean }>).detail?.open;
+      if (open) {
+        resumeAfterModal = resumeAfterModal || !lenis.isStopped;
+        lenis.stop();
+      } else if (resumeAfterModal) {
+        resumeAfterModal = false;
+        lenis.start();
+      }
+    };
+    window.addEventListener("project-modal", onProjectModal);
+
     return () => {
       links.forEach((elem) => elem.removeEventListener("click", onLinkClick));
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("project-modal", onProjectModal);
       lenis?.destroy();
     };
   }, []);

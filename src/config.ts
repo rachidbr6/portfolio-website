@@ -1,4 +1,12 @@
-interface Project {
+export interface ProjectShot {
+    src: string;
+    thumb: string;
+    width: number;
+    height: number;
+    caption: string;
+}
+
+export interface Project {
     id: number;
     title: string;
     category: string;
@@ -7,7 +15,24 @@ interface Project {
     description: string;
     link: string;
     video?: string;
+    /** Screenshots shown in the project pop-up, in order. */
+    gallery?: ProjectShot[];
+    /** Short disclaimer shown under the gallery (e.g. demo data). */
+    galleryNote?: string;
 }
+
+/** Builds a gallery from /public/images/projects/<slug>/NN.webp (+ thumbs/NN.webp). */
+const shots = (slug: string, items: [number, number, string][]): ProjectShot[] =>
+    items.map(([width, height, caption], i) => {
+        const file = `${String(i + 1).padStart(2, "0")}.webp`;
+        return {
+            src: `/images/projects/${slug}/${file}`,
+            thumb: `/images/projects/${slug}/thumbs/${file}`,
+            width,
+            height,
+            caption,
+        };
+    });
 
 export const config = {
     developer: {
@@ -101,7 +126,13 @@ export const config = {
             technologies: "MQTT, InfluxDB, Power BI, Isolation Forest, MCP Protocol",
             image: "/images/OCPPredictiveMaintenance.jpg",
             description: "PFE internship at OCP Group: an IoT pipeline (sensors → MQTT → InfluxDB → Power BI) with anomaly detection, plus an MCP server connecting LLMs to vibration-analysis tools (FFT, bearing defects, remaining life estimation).",
-            link: "https://github.com/rachidbr6/Maintenance-pr-dictive-IA"
+            link: "https://github.com/rachidbr6/Maintenance-pr-dictive-IA",
+            gallery: shots("ocp", [
+                [1920, 1055, "Power BI maintenance dashboard: OEE, unplanned stops, RMS vibration trend per pump and the latest Isolation Forest anomalies"],
+                [1920, 1080, "Vibration diagnosis: healthy vs. outer-race (BPFO) fault signal and its envelope spectrum with the defect harmonics (synthetic signal)"],
+                [1920, 1200, "diagnose.py: bearing-fault diagnosis from the command line, from time-domain indicators to matched envelope peaks"],
+            ]),
+            galleryNote: "Signals and figures are synthetic: no OCP data is shown."
         },
         {
             id: 6,
@@ -110,7 +141,15 @@ export const config = {
             technologies: "Python, Speech Recognition, Wake Word Detection, Email API",
             image: "/images/Ultron.jpg",
             description: "A personal voice-activated assistant: wake-word activation, reads and triages emails, runs simple tasks, and controls the laptop hands-free.",
-            link: "https://github.com/rachidbr6/Ultron-Smart-AI-assistant-"
+            link: "https://github.com/rachidbr6/Ultron-Smart-AI-assistant-",
+            gallery: shots("ultron", [
+                [1600, 1000, "Command center: plasma core, today's tasks, weather, quick actions and live system vitals (demo data)"],
+                [1600, 1000, "Integrations: Claude, Groq, Gemini, Spotify, Todoist and weather services at a glance"],
+                [1600, 1000, "System monitor: CPU, memory, disk, network, microphone and response latency"],
+                [1600, 1000, "Modules: app launcher, Spotify control, screenshots, clipboard reader, summarizer and guarded mouse/keyboard control"],
+                [1600, 1000, "Security: confirmation-required commands, dangerous-action blocking, masked secrets and an audit trail"],
+            ]),
+            galleryNote: "Captured from the real app running on demo data: personal tasks, accounts and keys are hidden."
         },
         {
             id: 7,
@@ -119,7 +158,14 @@ export const config = {
             technologies: "Catalog, Search, Tags, Reading Log",
             image: "/images/VictorianLibrary.jpg",
             description: "A personal book library app with a Victorian, card-catalog aesthetic — search, tag and track what you've read through a dedicated reading log.",
-            link: "https://github.com/rachidbr6/Victolibrary-"
+            link: "https://github.com/rachidbr6/Victolibrary-",
+            gallery: shots("victolibrary", [
+                [1920, 1200, "Home: reading stats, a 'continue reading' card and the personal shelf"],
+                [1920, 1200, "The shelf: filter by status (reading, to read, finished, favourites), search and sort"],
+                [1920, 1200, "Built-in reader with page navigation, zoom and reading progress"],
+                [1920, 1200, "Add books: search 70,000+ public-domain classics from Project Gutenberg, import files or add them manually"],
+                [1920, 1200, "Book sheet: edit metadata, find a cover, track pages and mark a book as finished"],
+            ])
         },
         {
             id: 1,
@@ -128,7 +174,13 @@ export const config = {
             technologies: "Python, Isolation Forest, Groq API (Llama 3.3), FastAPI",
             image: "/images/IndustrialAIAssistant.jpg",
             description: "Predictive monitoring system: simulated IoT data, unsupervised anomaly detection, and an LLM agent writing natural-language diagnostics. Exposed through a 3-tab FastAPI dashboard — under 3s latency, ~95% anomaly detection.",
-            link: "https://github.com/rachidbr6/Assistant-IA-Industriel-Syst-me-de-Surveillance-Pr-dictive"
+            link: "https://github.com/rachidbr6/Assistant-IA-Industriel-Syst-me-de-Surveillance-Pr-dictive",
+            gallery: shots("industrial-ai-assistant", [
+                [1920, 1200, "Live monitoring: IoT sensor readings, the Isolation Forest verdict and an LLM-written diagnosis"],
+                [1920, 1200, "Simulated anomaly: overheating and vibration spike flagged, with the agent's root cause and recommended action"],
+                [1920, 1200, "History: session statistics and a log of every analysis"],
+                [1920, 1200, "Configuration: alert thresholds, LLM provider and model, system options"],
+            ])
         },
         {
             id: 3,
@@ -137,7 +189,12 @@ export const config = {
             technologies: "Python, EfficientNetB0, ONNX, TensorRT, OpenCV",
             image: "/images/VisualDefectDetection.jpg",
             description: "Computer vision system classifying conforming vs. defective parts (MVTec AD dataset). Fine-tuned EfficientNetB0, deployed on Jetson Nano via TensorRT with real-time OpenCV line simulation — 96.5% accuracy, 97.1% recall.",
-            link: "https://github.com/rachidbr6/D-tection-de-D-fauts-Visuels-en-Production-Industrielle"
+            link: "https://github.com/rachidbr6/D-tection-de-D-fauts-Visuels-en-Production-Industrielle",
+            gallery: shots("defect-detection", [
+                [1920, 995, "Architecture: EfficientNetB0 backbone + classification head, and the real-time pipeline on Jetson Nano (ONNX → TensorRT FP16)"],
+                [1920, 716, "Validation results: confusion matrix on 400 images (96.5% accuracy, 97.1% defect recall) and per-class metrics"],
+                [1920, 1101, "Why EfficientNetB0: accuracy vs. parameter count against VGG-16, ResNet-50 and MobileNetV2"],
+            ])
         },
         {
             id: 4,
@@ -146,7 +203,16 @@ export const config = {
             technologies: "PHP, MySQL, Bootstrap, AJAX",
             image: "/images/RAMSA.jpg",
             description: "Leave management platform with hierarchical approval workflow, plus a built-in chatbot answering HR policy questions with no external API dependency.",
-            link: "https://github.com/rachidbr6/Gestion-cong-s-Chatbot"
+            link: "https://github.com/rachidbr6/Gestion-cong-s-Chatbot",
+            gallery: shots("ramsa", [
+                [1920, 1080, "Sign-in page"],
+                [1920, 1080, "Employee space: leave balance, new request form and leave history"],
+                [1920, 1080, "Service manager: first-level approval of pending requests"],
+                [1920, 1080, "HR dashboard: final validation of leave requests"],
+                [1920, 1080, "HR: employee directory and roles"],
+                [700, 580, "Built-in leave assistant: answers policy questions and shows the employee's balance"],
+            ]),
+            galleryNote: "Demo database with fictional employees."
         },
         {
             id: 5,
@@ -155,7 +221,12 @@ export const config = {
             technologies: "Power BI, Field Research, Strategic Foresight",
             image: "/images/Agronov.jpg",
             description: "ENSGSI group project for AgrOnov: exploring how AI will reshape farming by 2035 through farmer interviews, prospective scenarios and a strategic roadmap.",
-            link: "https://github.com/rachidbr6/farmer-in-2035-with-AI"
+            link: "https://github.com/rachidbr6/farmer-in-2035-with-AI",
+            gallery: shots("agronov", [
+                [1435, 807, "Power BI overview: farms, average age, AgTech market, AI gain per hectare and digital adoption by sector"],
+                [967, 792, "Portrait of French agriculture: income by sector and farms by region"],
+                [967, 792, "Barriers to adoption: what holds farmers back, and the urban vs. rural connectivity gap"],
+            ])
         }
     ] as Project[],
     certifications: [
