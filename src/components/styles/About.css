@@ -9,18 +9,39 @@
   width: var(--cWidth);
   margin: auto;
 }
+
+/* Photo beside the title; everything else spans the full width. A grid
+   (rather than a wrapper) keeps the title and the hook direct children of
+   .about-me, which their split-text scroll triggers rely on. */
 .about-me {
   padding: 40px 0px;
   padding-bottom: 0;
   width: 100%;
   max-width: calc(100% - 15px);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
 }
+
+.about-me > * {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.about-me > .about-photo {
+  grid-column: 1;
+}
+
+.about-me > h3 {
+  grid-column: 2;
+}
+
 .about-photo {
-  width: 84px;
-  height: 84px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   overflow: hidden;
-  margin-bottom: 20px;
   border: 2px solid var(--accentColor);
   box-shadow: 0 0 25px rgba(194, 164, 255, 0.35);
   flex-shrink: 0;
@@ -40,7 +61,7 @@
   letter-spacing: 4px;
   font-weight: 400;
   color: var(--accentColor);
-  margin-bottom: 15px;
+  margin: 0;
 }
 
 .about-me p {
@@ -51,64 +72,19 @@
   word-spacing: 2px;
 }
 
-.about-profiles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.about-profile-tag {
-  font-family: "Geist", sans-serif;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  padding: 6px 12px;
-  border-radius: 30px;
-  border: 1px solid rgba(194, 164, 255, 0.4);
-  background: rgba(194, 164, 255, 0.08);
-  color: var(--accentColor);
-  white-space: nowrap;
+.about-me .hook {
+  margin: 18px 0 0;
 }
 
 .about-body {
-  margin-top: 20px;
+  margin-top: 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
 
-.about-competencies {
-  margin-top: 24px;
-}
-
-.about-competencies h5 {
-  margin: 0 0 10px;
-  font-weight: 300;
-  opacity: 0.5;
-  font-size: 12px;
-  letter-spacing: 1px;
-  font-family: "Geist", sans-serif;
-  text-transform: uppercase;
-}
-
-.about-competencies-flex {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.about-competency-tag {
-  font-size: 13px;
-  font-weight: 400;
-  padding: 4px 10px;
-  background-color: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 30px;
-  color: rgba(255, 255, 255, 0.85);
-}
-
 .about-body p {
+  margin: 0;
   font-size: 14px;
   font-weight: 400;
   line-height: 21px;
@@ -126,6 +102,242 @@
   display: block;
 }
 
+/* ---------- The stack I work across ----------
+   Five layers, people at the top and infrastructure at the bottom, joined
+   by one thread: the two profiles bracket the layers they cover. */
+.about-stack {
+  --node: 7px; /* node diameter */
+  --node-x: 11px; /* node's left edge inside a row */
+  --text-x: calc(var(--node-x) + var(--node) + 12px); /* where the text starts */
+  --pad-y: 7px; /* row's vertical padding */
+  --line: 20px; /* row's line height */
+  --row-gap: 2px;
+  --group-gap: 12px;
+  --label-h: 0px; /* a profile label between groups (phones) */
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--group-gap);
+}
+
+.stack-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 14px;
+}
+
+.stack-rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap);
+  min-width: 0;
+}
+
+.stack-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 114px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: baseline;
+  width: 100%;
+  margin: 0;
+  padding: var(--pad-y) 10px var(--pad-y) var(--text-x);
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+/* The thread, from this row's node down to the next one. Nodes sit on the
+   first text line, so that distance is always this row's height plus the gap. */
+.stack-row::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--node-x) + var(--node) / 2 - 0.5px);
+  top: calc(var(--pad-y) + var(--line) / 2);
+  width: 1px;
+  height: calc(100% + var(--row-gap));
+  background: rgba(194, 164, 255, 0.4);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+.stack-row:last-child::before {
+  height: calc(100% + var(--group-gap) + var(--label-h));
+}
+
+.stack-group:last-of-type .stack-row:last-child::before {
+  content: none;
+}
+
+.stack-node {
+  position: absolute;
+  left: var(--node-x);
+  top: calc(var(--pad-y) + (var(--line) - var(--node)) / 2);
+  width: var(--node);
+  height: var(--node);
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1px solid var(--accentColor);
+  background: var(--backgroundColor);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stack-name {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: var(--line);
+  color: #eae5ec;
+}
+
+.stack-skills {
+  font-size: 13px;
+  font-weight: 300;
+  line-height: var(--line);
+  color: rgba(234, 229, 236, 0.6);
+}
+
+.stack-row:hover .stack-node,
+.stack-row.is-active .stack-node {
+  background: var(--accentColor);
+  box-shadow: 0 0 10px rgba(194, 164, 255, 0.65);
+}
+
+.stack-row.is-active {
+  background: rgba(194, 164, 255, 0.07);
+}
+
+.stack-row.is-active .stack-name {
+  color: #fff;
+}
+
+.stack-row.is-active .stack-skills {
+  color: rgba(234, 229, 236, 0.85);
+}
+
+.stack-row:focus-visible {
+  outline: 1px solid var(--accentColor);
+  outline-offset: 1px;
+}
+
+/* A bracket on the right of each group, pointing at its layers. */
+.stack-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 86px;
+  padding-left: 12px;
+  border-left: 1px solid rgba(194, 164, 255, 0.35);
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--accentColor);
+}
+
+.stack-profile::before,
+.stack-profile::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  width: 6px;
+  border-top: 1px solid rgba(194, 164, 255, 0.35);
+}
+
+.stack-profile::before {
+  top: 0;
+}
+
+.stack-profile::after {
+  bottom: 0;
+}
+
+/* Where each layer was done: follows the hovered or tapped layer. */
+.about-me .stack-proof {
+  margin: 10px 0 0;
+  padding-left: var(--text-x);
+  min-height: 42px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  letter-spacing: 0.2px;
+  word-spacing: normal;
+  color: rgba(234, 229, 236, 0.9);
+}
+
+.about-me .about-closing {
+  margin: 16px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 21px;
+  letter-spacing: 0.2px;
+  word-spacing: normal;
+  color: #fff;
+}
+
+.about-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* One draw-in, infrastructure first: each node lights up as the thread
+   reaches it. --order is 0 for the bottom layer. */
+.about-stack.will-draw .stack-node {
+  opacity: 0;
+  transform: scale(0.3);
+}
+
+.about-stack.will-draw .stack-row::before {
+  transform: scaleY(0);
+}
+
+.about-stack.will-draw.is-drawn .stack-node {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.3s ease-out calc(var(--order) * 0.28s),
+    transform 0.3s ease-out calc(var(--order) * 0.28s),
+    background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-stack.will-draw.is-drawn .stack-row::before {
+  transform: none;
+  transition: transform 0.28s linear calc((var(--order) - 1) * 0.28s);
+}
+
+/* Phones: each profile sits above its layers instead of bracketing them. */
+@media only screen and (max-width: 767px) {
+  .about-stack {
+    --label-h: 22px;
+  }
+  .stack-group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stack-profile {
+    order: -1;
+    width: auto;
+    height: var(--label-h);
+    padding: 0 0 0 var(--text-x);
+    border-left: 0;
+  }
+  .stack-profile::before,
+  .stack-profile::after {
+    content: none;
+  }
+  .about-me .stack-proof {
+    min-height: 63px;
+  }
+}
+
 @media only screen and (min-width: 600px) {
   .about-section {
     justify-content: center;
@@ -134,8 +346,8 @@
     width: 500px;
   }
   .about-photo {
-    width: 100px;
-    height: 100px;
+    width: 60px;
+    height: 60px;
   }
   .about-me h3 {
     font-size: 22px;
@@ -157,8 +369,8 @@
     transform: translateY(0%);
   }
   .about-photo {
-    width: 110px;
-    height: 110px;
+    width: 64px;
+    height: 64px;
   }
   .about-me h3 {
     font-size: 25px;
@@ -189,30 +401,83 @@
   .about-me {
     padding: 0px;
     width: 50%;
+    column-gap: 1.1vw;
   }
   .about-photo {
-    width: 7vw;
-    height: 7vw;
-    margin-bottom: 1.6vw;
+    width: 4.4vw;
+    height: 4.4vw;
   }
   .about-me p {
     font-size: 1.9vw;
     line-height: 2.3vw;
   }
+  .about-me .hook {
+    margin-top: 1.3vw;
+  }
   .about-body {
-    margin-top: 1.4vw;
+    margin-top: 1.1vw;
     gap: 0.8vw;
   }
   .about-body p {
     font-size: 0.95vw;
     line-height: 1.5vw;
   }
+  .about-stack {
+    --node: 0.5vw;
+    --node-x: 0.75vw;
+    --text-x: calc(var(--node-x) + var(--node) + 0.85vw);
+    --pad-y: 0.42vw;
+    --line: 1.45vw;
+    --row-gap: 0.14vw;
+    --group-gap: 0.8vw;
+    margin-top: 1.3vw;
+  }
+  .stack-group {
+    column-gap: 1vw;
+  }
+  .stack-row {
+    grid-template-columns: 7.8vw minmax(0, 1fr);
+    column-gap: 0.8vw;
+    padding-right: 0.7vw;
+    border-radius: 0.55vw;
+  }
+  .stack-name {
+    font-size: 1vw;
+  }
+  .stack-skills {
+    font-size: 0.88vw;
+  }
+  .stack-profile {
+    width: 7.4vw;
+    padding-left: 0.85vw;
+    font-size: 0.85vw;
+  }
+  .about-me .stack-proof {
+    margin-top: 0.7vw;
+    min-height: 3vw;
+    font-size: 0.95vw;
+    line-height: 1.5vw;
+  }
+  .about-me .about-closing {
+    margin-top: 1vw;
+    font-size: 0.95vw;
+    line-height: 1.5vw;
+  }
+}
+/* The orb's scroll choreography spans this section (orbScrollTimeline, tl2),
+   so its height must not move. On short windows the copy, not the screen,
+   sets that height: keep the copy block as tall as the previous About copy
+   there (fitted to it: 217px + 36.94vw), centering the content inside. */
+@media only screen and (min-width: 1025px) and (max-width: 1949px) {
+  .about-me {
+    min-height: calc(217px + 36.94vw);
+    align-content: center;
+  }
 }
 @media only screen and (min-width: 1950px) {
   .about-photo {
-    width: 130px;
-    height: 130px;
-    margin-bottom: 30px;
+    width: 84px;
+    height: 84px;
   }
   .about-me p {
     font-size: 2.5rem;
@@ -221,5 +486,50 @@
   .about-body p {
     font-size: 1.1rem;
     line-height: 1.65rem;
+  }
+  .about-stack {
+    --node: 9px;
+    --node-x: 14px;
+    --text-x: calc(var(--node-x) + var(--node) + 16px);
+    --pad-y: 8px;
+    --line: 28px;
+    --row-gap: 3px;
+    --group-gap: 15px;
+    margin-top: 26px;
+  }
+  .stack-row {
+    grid-template-columns: 150px minmax(0, 1fr);
+    column-gap: 16px;
+    padding-right: 14px;
+    border-radius: 10px;
+  }
+  .stack-name {
+    font-size: 19px;
+  }
+  .stack-skills {
+    font-size: 17px;
+  }
+  .stack-profile {
+    width: 140px;
+    padding-left: 16px;
+    font-size: 16px;
+  }
+  .about-me .stack-proof {
+    margin-top: 12px;
+    min-height: 3.3rem;
+    font-size: 1.1rem;
+    line-height: 1.65rem;
+  }
+  .about-me .about-closing {
+    margin-top: 18px;
+    font-size: 1.1rem;
+    line-height: 1.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stack-row,
+  .stack-node {
+    transition: none;
   }
 }

@@ -51,9 +51,26 @@ export const config = {
     },
     about: {
         title: "About Me",
-        description: "I started as a software engineer, moved into project management, and landed somewhere more useful: the person who reads how a business actually runs and knows how to deploy AI inside it.\n\nSoftware engineering at Mines Rabat taught me how systems get built. Running AI deployment projects taught me the harder lesson: the model was never the hard part, getting an organization to change around it was. So I built both sides: the workflow read of an IT consultant, and the hands-on engineering, from AI agents and automations to RAG pipelines, running on the IoT and cloud infrastructure underneath.\n\nThat combination is the whole method: analyze the need, design the solution, secure it properly, then track adoption until the performance gain actually holds. Technology nobody uses isn't a solution, it's a line item.",
-        profiles: ["IT Consultant Mindset", "AI Engineer"],
-        competencies: ["Business Process", "Data", "AI Engineering", "AI Transformation"]
+        description: "I started as a software engineer, moved into project management, and landed somewhere more useful: the person who reads how a business actually runs and knows how to deploy AI inside it.\n\nSoftware engineering at Mines Rabat taught me how systems get built. Running AI deployment projects taught me the harder lesson: the model was never the hard part, getting an organization to change around it was. So I work across the whole stack, from the infrastructure up to the people who have to use what gets built.",
+        closing: "Technology nobody uses isn't a solution, it's a line item.",
+        /** The stack I work across, top (people) to bottom (infrastructure), grouped by profile. Each layer's proof shows on hover or tap. */
+        stack: [
+            {
+                profile: "IT consultant mindset",
+                layers: [
+                    { name: "People", skills: "Adoption, workshops, change management", proof: "At CPAM, I run the workshops and track adoption across a 620-person organization." },
+                    { name: "Process", skills: "Workflow mapping, use-case prioritization", proof: "At CPAM, I map the workflows and prioritize a portfolio of over 100 generative AI use cases." },
+                ],
+            },
+            {
+                profile: "AI engineer",
+                layers: [
+                    { name: "AI", skills: "Agents, automation, RAG, machine learning", proof: "I built the Industrial AI Assistant, a PatchCore inspection station and the OCP vibration console." },
+                    { name: "Data", skills: "Pipelines, dashboards, health-data compliance", proof: "At OCP Group, my Power BI dashboards cut the maintenance team's analysis time by 40%." },
+                    { name: "Infrastructure", skills: "IoT sensors, MQTT, cloud", proof: "At OCP Group, I deployed the sensor pipeline: MQTT, InfluxDB and real-time dashboards." },
+                ],
+            },
+        ],
     },
     experiences: [
         {

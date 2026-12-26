@@ -163,9 +163,12 @@ export function setOrbScrollTimeline(
       )
       .to(".about-section", { y: "30%", duration: 6 }, 0)
       .to(".about-section", { opacity: 0, delay: 3, duration: 2 }, 0)
+      // The orb's box covers the screen while the About section is read, so it
+      // must never take the pointer: the About rows are hoverable, and the orb
+      // follows the mouse through a document listener, not through this box.
       .fromTo(
         ".character-model",
-        { pointerEvents: "inherit" },
+        { pointerEvents: "none" },
         { pointerEvents: "none", x: "-12%", delay: 2, duration: 5 },
         0
       )

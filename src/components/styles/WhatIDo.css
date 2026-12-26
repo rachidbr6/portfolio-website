@@ -13,6 +13,10 @@
   max-width: 1920px;
   margin: auto;
   z-index: 9;
+  /* On desktop the About section slides down under this one as it leaves,
+     so this section's empty space must let the pointer through to the
+     About rows still showing there. The boxes take it back. */
+  pointer-events: none;
 }
 
 .what-box {
@@ -21,6 +25,7 @@
   justify-content: center;
   position: relative;
   z-index: 9;
+  pointer-events: auto;
 }
 
 .what-box h2 {
