@@ -65,7 +65,7 @@ export const config = {
             {
                 profile: "AI engineer",
                 layers: [
-                    { name: "AI", skills: "Agents, automation, RAG, machine learning", proof: "I built the Industrial AI Assistant, a PatchCore inspection station and the OCP vibration console." },
+                    { name: "AI", skills: "Agents, automation, RAG, machine learning", proof: "At CPAM, I build AI and ML projects myself, including RAG assistants for specific departments." },
                     { name: "Data", skills: "Pipelines, dashboards, health-data compliance", proof: "At OCP Group, my Power BI dashboards cut the maintenance team's analysis time by 40%." },
                     { name: "Infrastructure", skills: "IoT sensors, MQTT, cloud", proof: "At OCP Group, I deployed the sensor pipeline: MQTT, InfluxDB and real-time dashboards." },
                 ],
@@ -83,13 +83,14 @@ export const config = {
             steps: [
                 { lead: "Map the workflows.", text: "Learn how each department actually works and how AI can be deployed inside it." },
                 { lead: "Detect and prioritize use cases.", text: "Assess each one on the technical side (hardware and infrastructure) and the organizational side: effect on the workflow, people in the targeted department, time saved, risks, value once deployed." },
-                { lead: "Turn them into projects.", text: "Lead the technical team and the work with the client. Some AI and ML projects I build myself; the others I manage with the team." },
+                { lead: "Turn them into projects.", text: "Lead the technical team and the work with the client." },
+                { lead: "Build AI and ML projects.", text: "Some I build myself, such as RAG assistants grounded in a specific department's own documents; the others I manage with the team." },
                 { lead: "Test and improve.", text: "Run the tests, then keep improving the products." },
                 { lead: "Workshops and presentations.", text: "Hold them with the teams who will use the products." },
                 { lead: "Deploy, then track adoption.", text: "Follow usage after go-live to measure the impact on the organization." },
             ],
             responsibilities: [],
-            technologies: ["Generative AI", "Change Management", "Health Data Compliance"]
+            technologies: ["Generative AI", "RAG", "Machine Learning", "Change Management", "Health Data Compliance"]
         },
         {
             position: "Digitalization & Industrial AI Intern",
@@ -119,8 +120,8 @@ export const config = {
             technologies: ["PHP", "MySQL", "Bootstrap", "AJAX"]
         },
         {
-            position: "Engineering Degree — Systems Engineering & Innovation",
-            company: "ENSGSI, INP Nancy",
+            position: "Systems Engineering & Innovation",
+            company: "Engineering degree, ENSGSI, INP Nancy",
             period: "2025 - 2027",
             location: "Nancy, France",
             description: "Double-degree engineering program focused on systems engineering, innovation and industrial digitalization.",
@@ -128,8 +129,8 @@ export const config = {
             technologies: ["Systems Engineering", "Innovation", "Digitalization"]
         },
         {
-            position: "Engineering Degree — Computer Engineering",
-            company: "Mines Rabat",
+            position: "Computer Engineering",
+            company: "Engineering degree, Mines Rabat",
             period: "2023 - 2025",
             location: "Rabat, Morocco",
             description: "Engineering degree in computer engineering, alongside the double-degree program at ENSGSI Nancy.",
@@ -137,8 +138,8 @@ export const config = {
             technologies: ["Computer Engineering", "Software", "Algorithms"]
         },
         {
-            position: "CPGE MPSI / MP — Preparatory Classes",
-            company: "Classes Préparatoires",
+            position: "Preparatory Classes, MPSI / MP",
+            company: "CPGE, Classes Préparatoires",
             period: "2021 - 2023",
             location: "Morocco",
             description: "Intensive preparatory classes in mathematics and physics for competitive entry into engineering schools.",

@@ -104,6 +104,20 @@
   font-weight: 500;
   line-height: 45px;
   white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* The title takes the room the year leaves, never squeezed to one word a line. */
+.career-role {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Year ranges (2025-2027) are twice as wide as a single year: set them
+   smaller so they leave the title enough room. */
+.career-info h3.is-range {
+  font-size: 30px;
+  line-height: 34px;
 }
 
 .career-info h4 {
@@ -118,7 +132,6 @@
   font-weight: 400;
   letter-spacing: 0.7px;
   font-size: 20px;
-  text-transform: capitalize;
   margin: 10px 0px;
   color: var(--accentColor);
 }
@@ -192,7 +205,6 @@
   .career-info h4 {
     font-size: 22px;
     line-height: 24px;
-    width: 180px;
   }
 
   .career-info h5 {
@@ -201,6 +213,11 @@
 
   .career-info h3 {
     font-size: 40px;
+  }
+
+  .career-info h3.is-range {
+    font-size: 26px;
+    line-height: 30px;
   }
 
   .career-desc p {
@@ -274,8 +291,10 @@
     gap: 6px;
   }
 
-  .career-info h3 {
+  .career-info h3,
+  .career-info h3.is-range {
     font-size: 22px;
+    line-height: 26px;
   }
 
   .career-timeline {
@@ -303,7 +322,8 @@
     gap: 4px;
   }
 
-  .career-info h3 {
+  .career-info h3,
+  .career-info h3.is-range {
     font-size: 20px;
   }
 

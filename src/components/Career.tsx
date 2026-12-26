@@ -28,7 +28,9 @@ const Career = () => {
                   <h4>{exp.position}</h4>
                   <h5>{exp.company}</h5>
                 </div>
-                <h3>{getDisplayYear(exp.period)}</h3>
+                <h3 className={getDisplayYear(exp.period).includes("-") ? "is-range" : undefined}>
+                  {getDisplayYear(exp.period)}
+                </h3>
               </div>
               <div className="career-desc">
                 <p>{exp.description}</p>
