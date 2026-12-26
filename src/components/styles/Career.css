@@ -44,12 +44,51 @@
   margin-bottom: 50px;
 }
 
-.career-info-box p {
+.career-desc {
   width: 40%;
+}
+
+.career-desc p {
   font-size: 14px;
   font-weight: 300;
   margin: 0;
   line-height: 20px;
+}
+
+/* The method behind a role, in order: number in the accent colour,
+   the step's name slightly brighter than the sentence that follows. */
+.career-steps {
+  list-style: none;
+  counter-reset: career-step;
+  margin: 18px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.career-steps li {
+  counter-increment: career-step;
+  position: relative;
+  padding-left: 24px;
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 20px;
+}
+
+.career-steps li::before {
+  content: counter(career-step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--accentColor);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.career-steps strong {
+  font-weight: 500;
+  color: #fff;
 }
 
 .career-info-in {
@@ -164,7 +203,7 @@
     font-size: 40px;
   }
 
-  .career-info-box p {
+  .career-desc p {
     font-size: 14px;
   }
 
@@ -173,7 +212,7 @@
     gap: 20px;
   }
 
-  .career-info-box p {
+  .career-desc {
     width: 45%;
   }
 }
@@ -221,7 +260,7 @@
   }
 
   .career-info-in,
-  .career-info-box p {
+  .career-desc {
     width: 100%;
     padding-left: 10%;
     box-sizing: border-box;
@@ -269,7 +308,7 @@
   }
 
   .career-info-in,
-  .career-info-box p {
+  .career-desc {
     padding-left: 5%;
   }
 

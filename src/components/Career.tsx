@@ -30,7 +30,19 @@ const Career = () => {
                 </div>
                 <h3>{getDisplayYear(exp.period)}</h3>
               </div>
-              <p>{exp.description}</p>
+              <div className="career-desc">
+                <p>{exp.description}</p>
+                {exp.steps && exp.steps.length > 0 && (
+                  // role="list" keeps the list semantics Safari drops with list-style: none
+                  <ol className="career-steps" role="list">
+                    {exp.steps.map((step) => (
+                      <li key={step.lead}>
+                        <strong>{step.lead}</strong> {step.text}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+              </div>
             </div>
           ))}
         </div>

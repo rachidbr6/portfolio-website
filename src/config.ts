@@ -61,7 +61,16 @@ export const config = {
             company: "CPAM de Meurthe-et-Moselle",
             period: "Now",
             location: "Meurthe-et-Moselle, France",
-            description: "A portfolio of over 100 generative AI use cases, a 620 person organization, and health data rules that decide the architecture before anyone writes a line of code. The interesting problem is not the models. It is getting people to use them.",
+            description: "A portfolio of over 100 generative AI use cases, a 620-person organization, and health data rules that decide the architecture before anyone writes a line of code. The interesting problem is not the models. It is getting people to use them.",
+            /** The method behind the role, in order: shown as a numbered list under the description. */
+            steps: [
+                { lead: "Map the workflows.", text: "Learn how each department actually works and how AI can be deployed inside it." },
+                { lead: "Detect and prioritize use cases.", text: "Assess each one on the technical side (hardware and infrastructure) and the organizational side: effect on the workflow, people in the targeted department, time saved, risks, value once deployed." },
+                { lead: "Turn them into projects.", text: "Lead the technical team and the work with the client. Some AI and ML projects I build myself; the others I manage with the team." },
+                { lead: "Test and improve.", text: "Run the tests, then keep improving the products." },
+                { lead: "Workshops and presentations.", text: "Hold them with the teams who will use the products." },
+                { lead: "Deploy, then track adoption.", text: "Follow usage after go-live to measure the impact on the organization." },
+            ],
             responsibilities: [],
             technologies: ["Generative AI", "Change Management", "Health Data Compliance"]
         },
